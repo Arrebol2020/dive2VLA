@@ -3,7 +3,7 @@
 > 训练好的模型需要在实时控制循环中运行——延迟就是一切。
 
 ## 硬件需求
-- ✅ 量化推理实验：本地 RTX 1050 可做部分
+- ✅ 量化推理实验：本地小显存 GPU 可做部分（越大越舒服）
 - ☁️ 基准测试和对比实验：建议云 GPU
 
 ## 8.1 部署挑战
@@ -61,7 +61,7 @@ model = AutoModelForCausalLM.from_pretrained(
     quantization_config=bnb_config,
     device_map="auto",
 )
-# 7B 模型 INT4: ~3.5GB 显存 → RTX 1050 (2GB) 仍然不够
+# 7B 模型 INT4: ~3.5GB 显存 → 小显存（如 2GB）通常仍然不够
 # 但 SmolVLA (450M) INT4: ~250MB → 轻松运行！
 ```
 
@@ -128,10 +128,10 @@ SmolVLA 提出的异步推理模式——感知和执行解耦：
 
 ## 8.5 边缘部署实践
 
-### SmolVLA 在 RTX 1050 上的部署
+### SmolVLA 在小显存 GPU 上的部署
 
 ```python
-# SmolVLA 450M 模型在 2GB 显存上的部署方案
+# SmolVLA 450M 模型在小显存 GPU 上的部署方案（仅作示例）
 import torch
 from transformers import AutoModel
 

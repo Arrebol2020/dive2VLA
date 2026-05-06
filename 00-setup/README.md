@@ -2,7 +2,7 @@
 
 > 工欲善其事，必先利其器。本章帮你搭建完整的学习环境。
 
-## 本地环境（笔记本 RTX 1050）
+## 本地环境（推荐：CPU 或小显存 GPU 也可）
 
 ### 1. 安装 Conda
 
@@ -25,7 +25,7 @@ conda activate dive2vla
 
 ### 3. 安装 PyTorch（CUDA 版）
 
-RTX 1050 支持 CUDA，但显存只有 2GB，需要注意内存管理：
+如果你有 NVIDIA GPU（无论型号），建议安装 CUDA 版 PyTorch；小显存（如 ≤4GB）需要特别注意 batch size、分辨率与是否启用量化：
 
 ```bash
 # 安装 PyTorch with CUDA 12.1
@@ -61,7 +61,7 @@ pip install gymnasium[mujoco]
 python -c "import mujoco; print(f'MuJoCo: {mujoco.__version__}')"
 ```
 
-## 云服务器环境（RTX 5090）
+## 远程 GPU 环境（可选，推荐 ≥16GB 显存）
 
 ### 1. SSH 配置
 
@@ -146,8 +146,8 @@ python 00-setup/check_env.py
 
 ## 常见问题
 
-### Q: RTX 1050 显存不够怎么办？
-A: 本课程标注了每个实验的显存需求。大部分基础实验（RL、MuJoCo）只需很少显存。对于大模型，我们会使用量化技术（INT4/INT8）降低显存需求，或在云服务器上运行。
+### Q: 本地显存不够怎么办？
+A: 本课程会标注每个实验的大致显存需求。大部分基础实验（RL、MuJoCo）几乎不吃显存；涉及 VLA 大模型推理/微调时，优先使用量化（INT4/INT8）、LoRA/QLoRA、减小 batch size，或迁移到远程 GPU。
 
 ### Q: 没有云服务器怎么办？
 A: 第0-4章完全可以在本地完成。第5-9章的理论部分也不需要 GPU。实验部分可以使用 Google Colab (免费) 或 Kaggle GPU 作为替代。
