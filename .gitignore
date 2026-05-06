@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+conda-env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_metadata/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Model weights & large files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.trt
+*.engine
+models/
+checkpoints/
+weights/
+
+# Data
+data/
+datasets/
+*.hdf5
+*.h5
+*.parquet
+*.arrow
+
+# Logs
+logs/
+runs/
+wandb/
+*.log
+tensorboard/
+
+# Temp
+tmp/
+temp/
+*.tmp
+
+# Cursor
+.cursor/

@@ -1,0 +1,34 @@
+# ============================================
+# Dive into VLA - 基础依赖
+# ============================================
+# 根据章节逐步安装，无需一次性全部安装
+# 各章节有独立的 requirements 文件
+
+# --- 核心 ---
+numpy>=1.24
+matplotlib>=3.7
+jupyter>=1.0
+ipykernel>=6.0
+tqdm>=4.65
+
+# --- 第2章: 强化学习 ---
+gymnasium[classic-control]>=0.29
+# gymnasium[mujoco]>=0.29  # 第3章需要
+
+# --- 第3章: 仿真 (按需安装) ---
+# mujoco>=3.0
+# gymnasium[mujoco]>=0.29
+
+# --- 第4章: 感知 (按需安装) ---
+# torch>=2.1
+# torchvision>=0.16
+# transformers>=4.40
+# Pillow>=10.0
+# open-clip-torch>=2.24
+
+# --- 第6-7章: VLA 训练 (云服务器, 按需安装) ---
+# lerobot>=0.4.0
+# accelerate>=0.27
+# peft>=0.10
+# bitsandbytes>=0.43
+# wandb>=0.16
